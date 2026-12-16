@@ -13,10 +13,15 @@ The application provides a console-based interface that allows users to preview 
 
 Output:
 i)Mail output:
+
+
+
 <img width="811" height="895" alt="image" src="https://github.com/user-attachments/assets/b7d3e654-fb2e-41d9-9a8b-705d4de07230" />
 
 
 ii)Terminal output:
+
+
 <img width="945" height="923" alt="image" src="https://github.com/user-attachments/assets/7081e743-83b1-4081-94fd-fee198e55ffe" />
 
 ## 2. Objectives
