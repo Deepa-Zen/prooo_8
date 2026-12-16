@@ -9,7 +9,10 @@ The AI-Based Weather Agent is an intelligent, automated weather monitoring and t
 The system automatically prepares professional weather briefing emails and delivers them through Gmail SMTP according to a user-defined schedule.
 
 The application provides a console-based interface that allows users to preview weather reports, send emails instantly, test Gmail connectivity, check available Groq models, and schedule automated daily weather updates.
+out put
 
+https://mail.google.com/mail/u/0/#inbox/FMfcgzQjhTCCKSHmTPFPppZKxjzpJvzm
+https://mail.google.com/mail/u/0/#inbox/FMfcgzQjhTCCKSHdGnmgnWdsjNPDmMxK
 ## 2. Objectives
 
 - Retrieve real-time weather information using an open-source weather API.
