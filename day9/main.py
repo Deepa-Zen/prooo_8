@@ -1,11 +1,15 @@
 """Daily brief: weather + top international and Indian news. Standard library only."""
 import json
+import getpass
 import os
+import smtplib
+import ssl
 import sys
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from email.message import EmailMessage
 
 CITY = os.getenv("CITY") or "Coimbatore"
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -53,6 +57,32 @@ def news(url, limit=2):
     ]
 
 
+def send_email(report):
+    sender = os.getenv("GMAIL_SENDER") or input("Gmail address: ").strip()
+    receiver = os.getenv("GMAIL_RECEIVER") or input("Email recipient: ").strip()
+    password = os.getenv("GMAIL_APP_PASSWORD")
+    if not password:
+        if os.getenv("GITHUB_ACTIONS"):
+            raise RuntimeError(
+                "Set GMAIL_SENDER, GMAIL_RECEIVER, and GMAIL_APP_PASSWORD "
+                "in GitHub Actions secrets."
+            )
+        password = getpass.getpass("Gmail App Password (hidden): ")
+
+    message = EmailMessage()
+    message["Subject"] = f"Daily Brief - {datetime.now(IST):%d %b %Y} - {CITY}"
+    message["From"] = sender
+    message["To"] = receiver
+    message.set_content(report)
+
+    with smtplib.SMTP_SSL(
+        "smtp.gmail.com", 465, timeout=30, context=ssl.create_default_context()
+    ) as server:
+        server.login(sender, password.replace(" ", ""))
+        server.send_message(message)
+    print(f"Email sent to {receiver}")
+
+
 def main():
     sections = [(f"Weather - {CITY}", weather)]
     sections += [(title, lambda u=url: news(u)) for title, url in FEEDS.items()]
@@ -74,6 +104,8 @@ def main():
     if summary:
         with open(summary, "a", encoding="utf-8") as file:
             file.write(text + "\n")
+
+    send_email(text)
 
     if failed:
         sys.exit(1)
